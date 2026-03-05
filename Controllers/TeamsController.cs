@@ -25,18 +25,34 @@ namespace Lab1_SportsLeague.Controllers
         }
 
         // GET: Teams/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(int? id, string? season)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
+            // 1. Завантажуємо команду разом із контрактами та гравцями
             var team = await _context.Teams
+                .Include(t => t.Contracts)
+                    .ThenInclude(c => c.Player)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (team == null)
+
+            if (team == null) return NotFound();
+
+            // 2. Складаємо список усіх унікальних сезонів, які є у цієї команди
+            var allSeasons = team.Contracts
+                .Select(c => c.Season)
+                .Distinct()
+                .OrderByDescending(s => s)
+                .ToList();
+
+            ViewBag.Seasons = allSeasons;
+            ViewBag.SelectedSeason = season;
+
+            // 3. Якщо користувач обрав конкретний сезон — фільтруємо список
+            if (!string.IsNullOrEmpty(season))
             {
-                return NotFound();
+                team.Contracts = team.Contracts
+                    .Where(c => c.Season == season)
+                    .ToList();
             }
 
             return View(team);

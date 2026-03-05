@@ -27,17 +27,18 @@ namespace Lab1_SportsLeague.Controllers
         // GET: Players/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
+            // Завантажуємо гравця + його контракти + назви команд, де він грав
             var player = await _context.Players
+                .Include(p => p.Contracts)
+                    .ThenInclude(c => c.Team)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (player == null)
-            {
-                return NotFound();
-            }
+
+            if (player == null) return NotFound();
+
+            // Сортуємо контракти від найновіших до найстаріших
+            player.Contracts = player.Contracts.OrderByDescending(c => c.Season).ToList();
 
             return View(player);
         }

@@ -21,7 +21,8 @@ namespace Lab1_SportsLeague.Models
         [Display(Name = "Номер")]
         public int Number { get; set; }
 
-        
+
+        public string FullName => $"{LastName} {FirstName}";
         public List<Contract> Contracts { get; set; } = new List<Contract>();
     }
 }

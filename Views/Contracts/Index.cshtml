@@ -1,53 +1,51 @@
 ﻿@model IEnumerable<Lab1_SportsLeague.Models.Contract>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Контракти";
 }
 
-<h1>Index</h1>
+<h1>Контракти</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
+<p class="mt-4 mb-4">
+    <a asp-action="Create" class="btn text-white px-4 py-2 shadow-sm" 
+       style="background-color: #004d40; border: none; border-radius: 8px; font-weight: normal;">
+       Додати новий контракт
+    </a>
 </p>
-<table class="table">
+
+<table class="table mt-3">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Team)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Player)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Season)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Salary)
-            </th>
+            <th>Команда</th>
+            <th>Гравець</th>
+            <th>Сезон (Період)</th>
+            <th>Зарплата ($)</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Team.Id)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Player.Id)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Season)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Salary)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="align-middle">@Html.DisplayFor(modelItem => item.Team.Name)</td>
+                <td class="align-middle">@item.Player.LastName @item.Player.FirstName</td>
+                <td class="align-middle">@Html.DisplayFor(modelItem => item.Season)</td>
+                <td class="align-middle">@item.Salary.ToString("N2")</td>
+
+                <td class="align-middle text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                       class="btn btn-sm px-3 shadow-sm mx-1" 
+                       style="background-color: #e0e0e0; color: #333; border: none; font-weight: normal; border-radius: 6px;">Редагувати</a>
+
+                    <a asp-action="Details" asp-route-id="@item.Id" 
+                       class="btn btn-sm px-3 shadow-sm mx-1" 
+                       style="background-color: #bdbdbd; color: #fff; border: none; font-weight: normal; border-radius: 6px;">Деталі</a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" 
+                       class="btn btn-sm px-3 shadow-sm mx-1" 
+                       style="background-color: #757575; color: #fff; border: none; font-weight: normal; border-radius: 6px;">Видалити</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

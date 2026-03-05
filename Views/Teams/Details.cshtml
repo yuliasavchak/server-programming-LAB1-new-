@@ -1,48 +1,93 @@
 ﻿@model Lab1_SportsLeague.Models.Team
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Деталі команди";
 }
 
-<h1>Details</h1>
+<h1>Деталі</h1>
 
 <div>
-    <h4>Team</h4>
+    <h4 style="color: #495057;">Команда</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.City)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.City)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Coach)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Coach)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FoundationYear)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FoundationYear)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.League)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.League)
-        </dd>
+        <dt class="col-sm-3 fw-normal">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt class="col-sm-3 fw-normal">@Html.DisplayNameFor(model => model.City)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.City)</dd>
+
+        <dt class="col-sm-3 fw-normal">@Html.DisplayNameFor(model => model.Coach)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Coach)</dd>
+
+        <dt class="col-sm-3 fw-normal">@Html.DisplayNameFor(model => model.FoundationYear)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.FoundationYear)</dd>
+
+        <dt class="col-sm-3 fw-normal">@Html.DisplayNameFor(model => model.League)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.League)</dd>
     </dl>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="mt-4 mb-5 d-flex align-items-center">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" 
+       class="btn text-white px-4 py-2 shadow-sm" 
+       style="background-color: #004d40; border: none; border-radius: 8px; font-weight: normal;">
+       Редагувати
+    </a> 
+
+    <div class="ms-4">
+        <a asp-action="Index" class="fw-bold" style="color: #004d40; text-decoration: none;">
+            ← Назад до списку
+        </a>
+    </div>
 </div>
+
+<hr />
+
+<h3 class="fw-bold mt-4">Склад команди</h3>
+
+<form asp-action="Details" method="get" class="mb-4">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="row">
+        <div class="col-md-4">
+            <label class="form-label fw-normal">Оберіть сезон для фільтрації:</label>
+            <select name="season" class="form-select shadow-sm" onchange="this.form.submit()" 
+                    style="border-radius: 8px; border-color: #004d40; outline: none;">
+                <option value="">Всі сезони (вся історія)</option>
+                @foreach (var s in ViewBag.Seasons)
+                {
+                        <option value="@s" selected="@(s == ViewBag.SelectedSeason ? "selected" : null)">@s</option>
+                }
+            </select>
+        </div>
+    </div>
+</form>
+
+<table class="table table-hover shadow-sm bg-white" style="border-radius: 8px; overflow: hidden;">
+    <thead style="background-color: #f8f9fa;">
+        <tr>
+            <th class="py-3">Прізвище</th>
+            <th class="py-3">Ім'я</th>
+            <th class="py-3">Сезон</th>
+            <th class="py-3">Зарплата</th>
+            <th class="py-3 text-center">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Contracts)
+        {
+                <tr>
+                    <td class="py-3">@item.Player.LastName</td>
+                    <td class="py-3">@item.Player.FirstName</td>
+                    <td class="py-3">@item.Season</td>
+                    <td class="py-3 fw-normal">@item.Salary.ToString("N2") $</td>
+                    <td class="py-3 text-center">
+                        <a asp-controller="Players" asp-action="Details" asp-route-id="@item.PlayerId" 
+                           class="btn btn-sm px-3 shadow-sm" 
+                           style="background-color: #bdbdbd; color: #fff; border: none; border-radius: 6px; font-weight: normal;">
+                           Деталі гравця
+                        </a>
+                    </td>
+                </tr>
+        }
+    </tbody>
+</table>
